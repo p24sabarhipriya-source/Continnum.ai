@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContinuumAI — Never lose a patient after discharge</title>
+  <meta name="description" content="AI-powered post-hospital follow-ups that listen, learn, and act — bringing empathy and intelligence to recovery." />
+  <meta property="og:title" content="ContinuumAI — Post‑Hospital Care, Reinvented" />
+  <meta property="og:description" content="Empathetic, multilingual AI follow-ups, predictive triage, and real outcomes for hospitals and patients." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config (optional tweaks)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfeff', 100: '#cffafe', 200: '#a5f3fc', 300: '#67e8f9', 400: '#22d3ee',
+              500: '#06b6d4', 600: '#0891b2', 700: '#0e7490', 800: '#155e75', 900: '#164e63'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass { backdrop-filter: saturate(180%) blur(10px); background: rgba(255,255,255,.65); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-brand-200 selection:text-slate-900">
+  <!-- Top bar -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2 font-semibold">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white font-bold">C</span>
+          <span>ContinuumAI</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#story" class="hover:text-brand-700">Why</a>
+          <a href="#ai" class="hover:text-brand-700">AI Advantage</a>
+          <a href="#pricing" class="hover:text-brand-700">Pricing</a>
+          <a href="#convert" class="hover:text-brand-700">How it works</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="#signup" class="hidden sm:inline-flex px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-sm">Join pilot</a>
+          <a href="#signup" class="inline-flex px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm">Get early access</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-50 via-white to-slate-100"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h1 class="text-4xl sm:text-5xl font-bold leading-tight">
+            Never lose a patient <span class="text-brand-700">after discharge</span>.
+          </h1>
+          <p class="mt-5 text-lg text-slate-700">AI-powered follow-ups that listen, learn, and act — bringing empathy and intelligence to post-hospital recovery.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#signup" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium">Get early access</a>
+            <a href="#demo" class="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 font-medium">See a demo</a>
+          </div>
+          <p class="mt-3 text-sm text-slate-600">For hospital pilots: first 50 patients onboarded free.</p>
+        </div>
+        <!-- Product mock: WhatsApp convo -->
+        <div class="relative">
+          <div class="glass rounded-2xl shadow-xl p-6 border border-slate-200">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="h-10 w-10 rounded-full bg-brand-600 text-white grid place-items-center font-bold">AI</div>
+              <div>
+                <div class="font-semibold">ContinuumAI • WhatsApp</div>
+                <div class="text-xs text-slate-500">Multilingual • HIPAA-ready</div>
+              </div>
+            </div>
+            <div class="space-y-3 text-[15px]">
+              <div class="max-w-[80%] bg-slate-100 rounded-2xl rounded-bl-sm p-3">Hi Mr. Rajesh, how’s your breathing today?</div>
+              <div class="max-w-[80%] ml-auto bg-brand-600 text-white rounded-2xl rounded-br-sm p-3">Better, just mild cough.</div>
+              <div class="max-w-[80%] bg-slate-100 rounded-2xl rounded-bl-sm p-3">Noted. I’ll remind you about medication at 8 PM and update your doctor.</div>
+              <div class="max-w-[80%] ml-auto bg-brand-600 text-white rounded-2xl rounded-br-sm p-3">Thank you. Also feeling a slight fever.</div>
+              <div class="max-w-[80%] bg-slate-100 rounded-2xl rounded-bl-sm p-3">I’ve flagged this to the care team. If temp ≥ 100.4°F, I’ll connect you to a nurse now.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold">The problem we kept seeing — and feeling</h2>
+      <p class="mt-4 text-lg text-slate-700">When patients leave the hospital, their recovery shouldn’t depend on luck. But it often does. Most hospitals rely on manual phone calls, paper discharge notes, or one‑time WhatsApp groups. Follow‑ups are inconsistent, impersonal, and stressful for families. We built <strong>ContinuumAI</strong> after watching loved ones struggle post‑discharge — no one truly <em>checked in</em>. So we imagined a digital nurse who never forgets, never judges, and speaks your language.</p>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <p class="italic">“I felt cared for every day without needing to call the hospital. It felt human.”</p>
+          <div class="mt-4 text-sm text-slate-600">— Priya, post‑cardiac patient</div>
+        </div>
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <p class="italic">“ContinuumAI flagged an infection early. My readmission was prevented.”</p>
+          <div class="mt-4 text-sm text-slate-600">— Dr. Menon, Pulmonologist</div>
+        </div>
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <p class="italic">“We saved hours of nurse time — and our NPS shot up.”</p>
+          <div class="mt-4 text-sm text-slate-600">— Hospital Administrator, Delhi</div>
+        </div>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-5 grid-cols-2 gap-6 items-center opacity-80">
+        <!-- Placeholder logo chips -->
+        <div class="h-10 bg-white border rounded-xl grid place-items-center text-xs">AIIMS Alumni</div>
+        <div class="h-10 bg-white border rounded-xl grid place-items-center text-xs">Max Forum</div>
+        <div class="h-10 bg-white border rounded-xl grid place-items-center text-xs">Practo</div>
+        <div class="h-10 bg-white border rounded-xl grid place-items-center text-xs">IMA</div>
+        <div class="h-10 bg-white border rounded-xl grid place-items-center text-xs sm:col-span-1 col-span-2">ABDM</div>
+      </div>
+
+      <div class="mt-10 p-6 rounded-2xl border bg-white shadow-sm flex items-start gap-4">
+        <div class="shrink-0 h-10 w-10 rounded-full bg-brand-600 text-white grid place-items-center font-bold">%</div>
+        <div>
+          <div class="font-semibold">Surprising insight</div>
+          <p class="text-slate-700">Patients with structured digital follow‑up are <strong>42% less likely</strong> to be readmitted within 30 days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Advantage (Before/After) -->
+  <section id="ai" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold">Your AI advantage</h2>
+      <p class="mt-2 text-slate-700">Empathetic, multilingual agents + predictive triage + unified data.</p>
+
+      <div class="mt-10 grid lg:grid-cols-2 gap-8">
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <div class="text-sm uppercase tracking-wide text-slate-500">Before</div>
+          <ul class="mt-3 space-y-2 list-disc list-inside text-slate-700">
+            <li>Manual nurse calls</li>
+            <li>Static surveys</li>
+            <li>Fragmented EMR data</li>
+            <li>Reactive triage</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border bg-white p-6 shadow-sm">
+          <div class="text-sm uppercase tracking-wide text-slate-500">After with ContinuumAI</div>
+          <ul class="mt-3 space-y-2 list-disc list-inside text-slate-700">
+            <li>24×7 multilingual AI agent</li>
+            <li>Context‑aware follow‑up dialogue</li>
+            <li>Unified predictive dashboard</li>
+            <li>Proactive red‑flag detection</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Side-by-side feature grid -->
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border bg-white shadow-sm">
+          <h3 class="font-semibold">Predict & Prevent</h3>
+          <p class="mt-2 text-slate-700">LLM‑assisted summarization of discharge notes, risk scoring, and alerts with ≤5% false positives (pilot target).</p>
+        </div>
+        <div class="p-6 rounded-2xl border bg-white shadow-sm">
+          <h3 class="font-semibold">Speak Human</h3>
+          <p class="mt-2 text-slate-700">Empathy‑tuned conversations across 5 Indian languages with dialect support.</p>
+        </div>
+        <div class="p-6 rounded-2xl border bg-white shadow-sm">
+          <h3 class="font-semibold">Plug‑in Fast</h3>
+          <p class="mt-2 text-slate-700">API wrapper for EMRs; go live without disrupting hospital workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold">Pricing that beats the status quo</h2>
+      <p class="mt-2 text-slate-700">Hospitals currently spend ₹600–₹1,000 per patient on manual post‑care. We cost less and perform better.</p>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl border bg-white shadow-sm">
+          <div class="text-sm uppercase text-slate-500">Today</div>
+          <div class="mt-2 text-3xl font-bold">₹600–₹1,000</div>
+          <ul class="mt-4 space-y-2 text-slate-700 list-disc list-inside">
+            <li>Nurse hours + call center costs</li>
+            <li>Manual data entry & low adherence</li>
+            <li>No predictive triage</li>
+          </ul>
+        </div>
+        <div class="p-6 rounded-2xl border-2 border-brand-600 bg-white shadow-sm">
+          <div class="text-sm uppercase text-brand-700">ContinuumAI</div>
+          <div class="mt-2 text-3xl font-bold">₹400 / patient</div>
+          <p class="text-slate-700">or <strong>20% of savings</strong> from avoided readmissions</p>
+          <ul class="mt-4 space-y-2 text-slate-700 list-disc list-inside">
+            <li>Outcome‑linked pricing</li>
+            <li>No upfront fees</li>
+            <li>First 50 patients free</li>
+          </ul>
+          <a href="#signup" class="mt-6 inline-flex px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium">Start a pilot</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conversion path -->
+  <section id="convert" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold">Conversion path — what happens after signup</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border bg-white shadow-sm">
+          <div class="text-2xl font-bold">1</div>
+          <h3 class="mt-2 font-semibold">Instant sandbox</h3>
+          <p class="mt-2 text-slate-700">Access a live demo with synthetic patient data and sample discharge summaries.</p>
+        </div>
+        <div class="p-6 rounded-2xl border bg-white shadow-sm">
+          <div class="text-2xl font-bold">2</div>
+          <h3 class="mt-2 font-semibold">Integration kit</h3>
+          <p class="mt-2 text-slate-700">Secure EMR/API wrapper, consent templates, and deployment checklist.</p>
+        </div>
+        <div class="p-6 rounded-2xl border bg-white shadow-sm">
+          <div class="text-2xl font-bold">3</div>
+          <h3 class="mt-2 font-semibold">Go live (50 free)</h3>
+          <p class="mt-2 text-slate-700">Onboard your first 50 discharged patients — measure engagement & outcomes.</p>
+        </div>
+      </div>
+
+      <div id="demo" class="mt-10 p-6 rounded-2xl border bg-slate-50">
+        <h3 class="font-semibold">Welcome email preview</h3>
+        <div class="mt-3 text-sm bg-white border rounded-xl p-4">
+          <p class="font-medium">Subject: Welcome to ContinuumAI — Let’s connect your discharge list</p>
+          <p class="mt-2">You’re now part of the future of care. Start by connecting your discharge list using our secure API wrapper. Your dashboard will auto‑populate and the AI assistant will begin multilingual follow‑ups. Need help? Your implementation specialist is on standby.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signup -->
+  <section id="signup" class="py-20 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold">Join pilot hospitals</h2>
+      <p class="mt-2 text-slate-300">We’re onboarding select partners. First 50 patients free.</p>
+
+      <form id="leadForm" class="mt-8 grid sm:grid-cols-3 gap-3 text-left">
+        <input required type="text" name="name" placeholder="Your name" class="col-span-3 sm:col-span-1 px-4 py-3 rounded-xl text-slate-900" />
+        <input required type="email" name="email" placeholder="Work email" class="col-span-3 sm:col-span-1 px-4 py-3 rounded-xl text-slate-900" />
+        <input required type="text" name="org" placeholder="Hospital/Organisation" class="col-span-3 sm:col-span-1 px-4 py-3 rounded-xl text-slate-900" />
+        <button class="col-span-3 mt-2 inline-flex items-center justify-center px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 font-medium">Request access</button>
+      </form>
+      <p id="leadThanks" class="hidden mt-4 text-brand-200">Thanks! We’ll be in touch within 24 hours with sandbox access.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-white border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white font-bold">C</span>
+        <span class="text-sm text-slate-600">© <span id="year"></span> ContinuumAI</span>
+      </div>
+      <div class="text-sm text-slate-500">Privacy‑first • Consent‑driven • NABH‑aware</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple lead capture (local only). Replace with your API/Edge Function.
+    const form = document.getElementById('leadForm');
+    const thanks = document.getElementById('leadThanks');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const leads = JSON.parse(localStorage.getItem('continuumai_leads')||'[]');
+      leads.push({...data, ts: new Date().toISOString()});
+      localStorage.setItem('continuumai_leads', JSON.stringify(leads));
+      form.reset();
+      thanks.classList.remove('hidden');
+      setTimeout(()=>thanks.classList.add('hidden'), 5000);
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
